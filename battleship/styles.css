@@ -1,0 +1,10 @@
+#gameboard {
+    display: grid;
+    grid-template-columns: repeat(12, 30px);
+    background-color: yellow;
+}
+
+.coord {
+    height: 30px;
+    width: 30px;
+}

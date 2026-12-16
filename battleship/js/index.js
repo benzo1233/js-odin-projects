@@ -1,7 +1,3 @@
-function helper() {
-  console.log("works");
-}
-
 class Ship {
   constructor(length) {
     this.length = length;
@@ -20,10 +16,11 @@ class Ship {
   }
 }
 
+// ===============
 class Gameboard {
   constructor() {
     this.board = new Map();
-    this.numOfShips = 5;
+    this.numOfShips = 0;
   }
 
   placeShip(coords, ship) {
@@ -33,6 +30,9 @@ class Gameboard {
 
     if (this.board.get(strCoords) === undefined) {
       this.board.set(strCoords, ship);
+      this.numOfShips++;
+    } else {
+      return "Cannot Place Ship Here";
     }
   }
 
@@ -44,15 +44,35 @@ class Gameboard {
     if (typeof this.board.get(strCoords) === "object") {
       const shipHit = this.board.get(strCoords);
       shipHit.hit();
+      this.board.set(strCoords, "hit");
 
-    //Check if ship is sunk, if so reduce num of ships.
+      //Check if ship is sunk, if so reduce num of ships.
       if (shipHit.isSunk) this.numOfShips--;
+      return;
+    } else if (
+      this.board.get(strCoords) === "hit" ||
+      this.board.get(strCoords) === "missed"
+    ) {
+      return "Already Hit";
     } else {
       //record missed shot
       this.board.set(strCoords, "missed");
+      return "Missed";
     }
   }
 }
 
-// export { test }; //ESM, jest requires babel
-module.exports = { helper, Ship, Gameboard };
+// ===============
+class Player {
+  constructor(name) {
+    this.name = name;
+    this.board = new Gameboard();
+  }
+}
+
+// export { Ship, Gameboard, Player }; //ESM, jest requires babel
+module.exports = { Ship, Gameboard, Player };
+
+// if (typeof module !== "undefined" && module.exports) {
+//   module.exports = { Ship, Gameboard, Player };
+// }
