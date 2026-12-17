@@ -8,3 +8,7 @@
     height: 30px;
     width: 30px;
 }
+
+#gameboard .coord:hover {
+    background-color: grey;
+}

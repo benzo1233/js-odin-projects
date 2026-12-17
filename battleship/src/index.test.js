@@ -1,4 +1,6 @@
-const { Ship, Gameboard, Player } = require("./index.js");
+const { Ship } = require("./classes/Ship.js");
+const { Gameboard } = require("./classes/Gameboard.js");
+const { Player } = require("./classes/Player.js");
 
 describe("Unit Test for Ship", () => {
   let ship;

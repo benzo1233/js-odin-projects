@@ -1,22 +1,3 @@
-class Ship {
-  constructor(length) {
-    this.length = length;
-    this.numOfHits = 0;
-  }
-
-  hit() {
-    this.numOfHits++;
-  }
-
-  isSunk() {
-    if (this.length === this.numOfHits) {
-      return true;
-    }
-    return false;
-  }
-}
-
-// ===============
 class Gameboard {
   constructor() {
     this.board = new Map();
@@ -62,17 +43,4 @@ class Gameboard {
   }
 }
 
-// ===============
-class Player {
-  constructor(name) {
-    this.name = name;
-    this.board = new Gameboard();
-  }
-}
-
-// export { Ship, Gameboard, Player }; //ESM, jest requires babel
-module.exports = { Ship, Gameboard, Player };
-
-// if (typeof module !== "undefined" && module.exports) {
-//   module.exports = { Ship, Gameboard, Player };
-// }
+module.exports = { Gameboard };

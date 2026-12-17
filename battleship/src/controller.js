@@ -16,12 +16,14 @@ function startGame() {
 
 // ========== VIEW ==========
 
-const view = (() => {
+const View = (() => {
   function createBoard() {
     for (let i = 0; i < 12; i++) {
       for (let j = 0; j < 12; j++) {
         const btn = document.createElement("button");
         btn.className = "coord";
+        btn.dataset.row = i + 1;
+        btn.dataset.col = j + 1;
         gameboard.append(btn);
       }
     }
@@ -34,4 +36,8 @@ const start = document.getElementById("start");
 const gameboard = document.getElementById("gameboard");
 const reset = document.getElementById("reset");
 
-view.createBoard();
+View.createBoard();
+
+start.addEventListener(() => {});
+
+module.exports = { View };
