@@ -1,7 +1,5 @@
-const { Ship  } = require("./classes/Ship.js");
-const { Gameboard } = require("./classes/Gameboard.js");
-const { Player } = require("./classes/Player.js");
+import { initializeEventListeners, startGame, View } from "./controller.js";
 
-const { View } = require("./controller.js");
-
-
+initializeEventListeners();
+const player = startGame();
+View.createBoard(player);

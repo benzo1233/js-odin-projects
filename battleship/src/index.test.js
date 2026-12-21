@@ -1,6 +1,6 @@
-const { Ship } = require("./classes/Ship.js");
-const { Gameboard } = require("./classes/Gameboard.js");
-const { Player } = require("./classes/Player.js");
+import { Gameboard } from "./classes/Gameboard.js";
+import { Player } from "./classes/Player.js";
+import { Ship } from "./classes/Ship.js";
 
 describe("Unit Test for Ship", () => {
   let ship;

@@ -1,4 +1,4 @@
-#gameboard {
+#gameBoard {
     display: grid;
     grid-template-columns: repeat(12, 30px);
     background-color: yellow;
@@ -9,6 +9,6 @@
     width: 30px;
 }
 
-#gameboard .coord:hover {
+#gameBoard .coord:hover {
     background-color: grey;
 }
