@@ -1,7 +1,11 @@
-#gameBoard {
+.gameBoard {
     display: grid;
     grid-template-columns: repeat(12, 30px);
-    background-color: yellow;
+    /* background-color: yellow; */
+}
+
+.gameBoard .coord:hover {
+    background-color: grey;
 }
 
 .coord {
@@ -9,6 +13,10 @@
     width: 30px;
 }
 
-#gameBoard .coord:hover {
-    background-color: grey;
+.hit {
+    background-color: red;
+}
+
+.missed {
+    background-color: yellow;
 }

@@ -1,5 +1,7 @@
-import { initializeEventListeners, startGame, View } from "./controller.js";
+import { createGame } from "./models/Game.js";
+import { View } from "./views/GameView.js";
+import { initializeEventListeners } from "./controller/GameController.js";
 
 initializeEventListeners();
-const player = startGame();
-View.createBoard(player);
+const { getCurrPlayer } = createGame();
+View.renderBoard(getCurrPlayer(), document.getElementById("playerBoard"));

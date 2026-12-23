@@ -1,6 +1,6 @@
-import { Gameboard } from "./classes/Gameboard.js";
-import { Player } from "./classes/Player.js";
-import { Ship } from "./classes/Ship.js";
+import { Gameboard } from "../models/Gameboard.js";
+import { Player } from "../models/Player.js";
+import { Ship } from "../models/Ship.js";
 
 describe("Unit Test for Ship", () => {
   let ship;
