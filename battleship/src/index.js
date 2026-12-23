@@ -3,5 +3,6 @@ import { View } from "./views/GameView.js";
 import { initializeEventListeners } from "./controller/GameController.js";
 
 initializeEventListeners();
-const { getCurrPlayer } = createGame();
-View.renderBoard(getCurrPlayer(), document.getElementById("playerBoard"));
+const game = createGame();
+const boardSelector= document.querySelector(".gameBoard")
+View.renderBoard(game.getCurrPlayer(), boardSelector);

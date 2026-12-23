@@ -31,5 +31,15 @@ export const View = (() => {
 
     container.replaceChildren(gameboard);
   }
-  return { renderBoard };
+
+  function renderMsgBoard(turn, container) {
+    let inverseTurn = turn === "Player" ? "Computer" : "Player";
+    turn = String(turn);
+    const currBoard = document.createElement("p");
+    const currPlayer = document.createElement("p");
+    currBoard.textContent = `${turn} Board`;
+    currPlayer.textContent = `${inverseTurn} Turn`;
+    container.replaceChildren(currBoard, currPlayer);
+  }
+  return { renderBoard, renderMsgBoard };
 })();

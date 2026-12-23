@@ -5,11 +5,20 @@ const game = createGame();
 
 export function playGame(player, coords) {
   player.board.receiveAttack(coords);
-  View.renderBoard(player, document.getElementById("playerBoard"));
+  View.renderBoard(player, document.getElementsByClassName("gameBoard"));
 
   setTimeout(() => {
     game.switchPlayer();
-    View.renderBoard(game.getCurrPlayer(), document.getElementById("playerBoard"));
+
+    View.renderMsgBoard(
+      game.getCurrPlayer().name,
+      document.getElementById("msgBoard"),
+    );
+
+    View.renderBoard(
+      game.getCurrPlayer(),
+      document.getElementsByClassName("gameBoard"),
+    );
   }, 2000);
 }
 
@@ -17,6 +26,10 @@ export function playGame(player, coords) {
 
 export function initializeEventListeners() {
   const content = document.getElementById("content");
+  View.renderMsgBoard(
+    game.getCurrPlayer().name,
+    document.getElementById("msgBoard"),
+  );
 
   content.addEventListener("click", (e) => {
     const element = e.target;
