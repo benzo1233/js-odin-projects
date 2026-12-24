@@ -1,8 +1,10 @@
-import { createGame } from "./models/Game.js";
-import { View } from "./views/GameView.js";
+// import { createGame } from "./models/Game.js";
+import * as Game from "./models/Game.js";
+import * as View from "./views/GameView.js"
+// import { View } from "./views/GameView.js";
 import { initializeEventListeners } from "./controller/GameController.js";
 
+Game.createGame();
 initializeEventListeners();
-const game = createGame();
 const boardSelector= document.querySelector(".gameBoard")
-View.renderBoard(game.getCurrPlayer(), boardSelector);
+View.renderBoard(Game.getCurrPlayer(), boardSelector);

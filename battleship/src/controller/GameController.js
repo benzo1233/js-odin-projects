@@ -1,23 +1,22 @@
-import { View } from "../views/GameView.js";
-import { createGame } from "../models/Game.js";
+import * as View from "../views/GameView.js"
+import * as Game from "../models/Game.js";
 
-const game = createGame();
 
 export function playGame(player, coords) {
   player.board.receiveAttack(coords);
-  View.renderBoard(player, document.getElementsByClassName("gameBoard"));
+  View.renderBoard(player, document.querySelector(".gameBoard"));
 
   setTimeout(() => {
-    game.switchPlayer();
+    Game.switchPlayer();
 
     View.renderMsgBoard(
-      game.getCurrPlayer().name,
+      Game.getCurrPlayer().name,
       document.getElementById("msgBoard"),
     );
 
     View.renderBoard(
-      game.getCurrPlayer(),
-      document.getElementsByClassName("gameBoard"),
+      Game.getCurrPlayer(),
+      document.querySelector(".gameBoard"),
     );
   }, 2000);
 }
@@ -27,7 +26,7 @@ export function playGame(player, coords) {
 export function initializeEventListeners() {
   const content = document.getElementById("content");
   View.renderMsgBoard(
-    game.getCurrPlayer().name,
+    Game.getCurrPlayer().name,
     document.getElementById("msgBoard"),
   );
 
@@ -38,7 +37,7 @@ export function initializeEventListeners() {
       const col = Number(e.target.dataset.col);
       const coords = [row, col];
       console.log(coords);
-      playGame(game.getCurrPlayer(), coords);
+      playGame(Game.getCurrPlayer(), coords);
     }
     if (element.id === "start") {
       console.log("start");
