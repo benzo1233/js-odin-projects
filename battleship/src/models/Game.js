@@ -26,7 +26,6 @@ function createGame() {
   // TESTING
   player.board.receiveAttack([3, 3]);
   player.board.receiveAttack([4, 4]);
-  comp.board.receiveAttack([1, 1]);
 }
 
 function switchPlayerBoard() {

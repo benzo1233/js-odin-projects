@@ -12,8 +12,9 @@ class Gameboard {
     if (this.board.get(strCoords) === undefined) {
       this.board.set(strCoords, ship);
       this.numOfShips++;
+      return true;
     } else {
-      return "Cannot Place Ship Here";
+      return false;
     }
   }
 
@@ -28,8 +29,10 @@ class Gameboard {
       this.board.set(strCoords, "hit");
 
       //Check if ship is sunk, if so reduce num of ships.
-      if (shipHit.isSunk) this.numOfShips--;
-      return;
+      if (shipHit.isSunk) {
+        this.numOfShips--;
+        return;
+      }
     } else if (
       this.board.get(strCoords) === "hit" ||
       this.board.get(strCoords) === "missed"

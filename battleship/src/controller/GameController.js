@@ -2,11 +2,6 @@ import * as View from "../views/GameView.js";
 import * as Game from "../models/Game.js";
 
 export function playGame(player, coords) {
-  const selector =
-    player.name === "player"
-      ? document.querySelector(".gameBoard")
-      : document.querySelector(".computerBoard");
-
   player.board.receiveAttack(coords);
   View.renderBoard(player);
 
@@ -69,11 +64,5 @@ export function initializeEventListeners() {
       const coords = [row, col];
       playGame(Game.getCurrBoard(), coords);
     }
-    // if (element.id === "start") {
-    //   console.log("start");
-    // }
-    // if (element.id === "reset") {
-    //   console.log("reset");
-    // }
   });
 }

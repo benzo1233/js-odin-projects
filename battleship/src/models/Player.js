@@ -15,7 +15,6 @@ class Player {
       return this.computerMove();
     } else {
       this.memoization.add(point.toString());
-      console.log(this.memoization.keys());
       return point;
     }
   }
