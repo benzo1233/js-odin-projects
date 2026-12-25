@@ -51,4 +51,18 @@ function renderMsgBoard(turn, container) {
   container.replaceChildren(currPlayer);
 }
 
-export { renderBoard, renderMsgBoard };
+function updateNummOfShips(player) {
+  if (player.name === "Player") {
+    const pd = document.querySelector("#playerDetails");
+    const p = document.createElement("p");
+    p.textContent = player.board.numOfShips;
+    pd.replaceChildren(p);
+  } else {
+    const cd = document.querySelector("#computerDetails");
+    const p = document.createElement("p");
+    p.textContent = player.board.numOfShips;
+    cd.replaceChildren(p);    
+  }
+}
+
+export { renderBoard, renderMsgBoard, updateNummOfShips };

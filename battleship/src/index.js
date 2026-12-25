@@ -6,5 +6,7 @@ Game.createGame();
 initializeEventListeners();
 
 const { player, comp } = Game.returnPlayers();
+View.updateNummOfShips(player);
+View.updateNummOfShips(comp);
 View.renderBoard(player);
 View.renderBoard(comp);

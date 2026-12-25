@@ -4,6 +4,7 @@ import * as Game from "../models/Game.js";
 export function playGame(player, coords) {
   player.board.receiveAttack(coords);
   View.renderBoard(player);
+  View.updateNummOfShips(player);
 
   if (Game.checkEnd(player)) {
     document.querySelector(".playerBoard").classList.add("disabled");
