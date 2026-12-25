@@ -2,9 +2,14 @@ import * as View from "../views/GameView.js";
 import * as Game from "../models/Game.js";
 
 export function playGame(player, coords) {
+  const selector =
+    player.name === "player"
+      ? document.querySelector(".gameBoard")
+      : document.querySelector(".computerBoard");
+
   // Registers Attack and renders board to reflect attack.
   player.board.receiveAttack(coords);
-  View.renderBoard(player, document.querySelector(".gameBoard"));
+  View.renderBoard(player);
 
   setTimeout(() => {
     // Switch and render other player's board
@@ -13,11 +18,6 @@ export function playGame(player, coords) {
     View.renderMsgBoard(
       Game.getCurrPlayer().name,
       document.getElementById("msgBoard"),
-    );
-
-    View.renderBoard(
-      Game.getCurrPlayer(),
-      document.querySelector(".gameBoard"),
     );
 
     // Computer turn
@@ -41,11 +41,6 @@ function computerPlayGame() {
     View.renderMsgBoard(
       Game.getCurrPlayer().name,
       document.getElementById("msgBoard"),
-    );
-
-    View.renderBoard(
-      Game.getCurrPlayer(),
-      document.querySelector(".gameBoard"),
     );
   }, 2000);
 }

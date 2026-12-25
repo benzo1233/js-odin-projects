@@ -1,10 +1,16 @@
 // ========== VIEW ==========
 
-function renderBoard(player, container) {
+function renderBoard(player) {
+  const container =
+    player.name === "Player"
+      ? document.querySelector(".gameBoard")
+      : document.querySelector(".computerBoard");
+
   const board = player.board.board;
   const gameboard = document.createElement("div");
   gameboard.classList = "gameBoard";
 
+  // Create Board
   for (let i = 0; i < 12; i++) {
     for (let j = 0; j < 12; j++) {
       const btn = document.createElement("button");
@@ -15,6 +21,7 @@ function renderBoard(player, container) {
     }
   }
 
+  // Update Board w/ Attack Indicators
   for (const [key, value] of board) {
     const [x, y] = key.split(",");
     console.log(key);

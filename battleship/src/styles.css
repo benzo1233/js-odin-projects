@@ -1,7 +1,6 @@
 .gameBoard {
     display: grid;
     grid-template-columns: repeat(12, 30px);
-    /* background-color: yellow; */
 }
 
 .gameBoard .coord:hover {
@@ -11,6 +10,11 @@
 .coord {
     height: 30px;
     width: 30px;
+}
+
+.disabled {
+    cursor: not-allowed;
+    pointer-events: none;
 }
 
 .hit {

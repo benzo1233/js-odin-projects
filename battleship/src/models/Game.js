@@ -16,11 +16,14 @@ function createGame() {
   ship1 = new Ship(2);
   comp.board.placeShip([1, 1], ship1);
   comp.board.placeShip([1, 2], ship1);
-  
-  currPlayer = player;
 
+  // Sets first turn to player by rendering computers board to receiveattack
+  currPlayer = comp;
+
+  // TESTING
   player.board.receiveAttack([3, 3]);
   player.board.receiveAttack([4, 4]);
+  comp.board.receiveAttack([1, 1]);
 }
 
 function switchPlayer() {
@@ -34,4 +37,8 @@ function switchPlayer() {
 function getCurrPlayer() {
   return currPlayer;
 }
-export { createGame, switchPlayer, getCurrPlayer };
+
+function returnPlayers() {
+  return { player, comp };
+}
+export { createGame, switchPlayer, getCurrPlayer, returnPlayers };
