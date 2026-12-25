@@ -11,6 +11,14 @@ export function playGame(player, coords) {
   player.board.receiveAttack(coords);
   View.renderBoard(player);
 
+  // ============TODO===============
+  if (Game.checkEnd(player)) {
+    selector.classList.add("disabled");
+    const msgBoard = document.querySelector(".msgBoard");
+    msgBoard.textContent = `${Game.getCurrPlayer().name} won!`;
+    return;
+  }
+
   setTimeout(() => {
     // Switch and render other player's board
     Game.switchPlayer();
@@ -34,7 +42,7 @@ function computerPlayGame() {
   const compMove = comp.computerMove();
   comp.board.receiveAttack(compMove);
 
-  View.renderBoard(comp, document.querySelector(".gameBoard"));
+  View.renderBoard(comp, document.querySelector(".playerBoard"));
   Game.switchPlayer();
 
   setTimeout(() => {
@@ -61,14 +69,13 @@ export function initializeEventListeners() {
       const row = Number(e.target.dataset.row);
       const col = Number(e.target.dataset.col);
       const coords = [row, col];
-      console.log(coords);
       playGame(Game.getCurrPlayer(), coords);
     }
-    if (element.id === "start") {
-      console.log("start");
-    }
-    if (element.id === "reset") {
-      console.log("reset");
-    }
+    // if (element.id === "start") {
+    //   console.log("start");
+    // }
+    // if (element.id === "reset") {
+    //   console.log("reset");
+    // }
   });
 }

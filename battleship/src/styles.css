@@ -1,9 +1,9 @@
-.gameBoard {
+.board {
     display: grid;
     grid-template-columns: repeat(12, 30px);
 }
 
-.gameBoard .coord:hover {
+.board .coord:hover {
     background-color: grey;
 }
 
@@ -22,5 +22,9 @@
 }
 
 .missed {
+    background-color: yellow;
+}
+
+.msgBoard {
     background-color: yellow;
 }

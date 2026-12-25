@@ -41,4 +41,12 @@ function getCurrPlayer() {
 function returnPlayers() {
   return { player, comp };
 }
-export { createGame, switchPlayer, getCurrPlayer, returnPlayers };
+
+function checkEnd(player) {
+  if (player.board.numOfShips === 0 ) {
+    return true;
+  }
+  return false;
+}
+
+export { createGame, switchPlayer, getCurrPlayer, returnPlayers, checkEnd};

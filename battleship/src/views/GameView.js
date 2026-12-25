@@ -1,14 +1,15 @@
 // ========== VIEW ==========
 
 function renderBoard(player) {
+  // Chooses appropriate board to render/updats
   const container =
     player.name === "Player"
-      ? document.querySelector(".gameBoard")
+      ? document.querySelector(".playerBoard")
       : document.querySelector(".computerBoard");
 
   const board = player.board.board;
   const gameboard = document.createElement("div");
-  gameboard.classList = "gameBoard";
+  gameboard.classList.add("board");
 
   // Create Board
   for (let i = 0; i < 12; i++) {
@@ -24,7 +25,6 @@ function renderBoard(player) {
   // Update Board w/ Attack Indicators
   for (const [key, value] of board) {
     const [x, y] = key.split(",");
-    console.log(key);
     const btn = gameboard.querySelector(
       `.coord[data-row="${x}"][data-col="${y}"]`,
     );
@@ -42,13 +42,12 @@ function renderMsgBoard(turn, container) {
   let inverseTurn = turn === "Player" ? "Computer" : "Player";
   turn = String(turn);
 
-  const currBoard = document.createElement("p");
   const currPlayer = document.createElement("p");
+  currPlayer.classList.add("msgBoard");
 
-  currBoard.textContent = `${turn} Board`;
   currPlayer.textContent = `${inverseTurn} Turn`;
 
-  container.replaceChildren(currBoard, currPlayer);
+  container.replaceChildren(currPlayer);
 }
 
 export { renderBoard, renderMsgBoard };
