@@ -1,6 +1,6 @@
 .board {
     display: grid;
-    grid-template-columns: repeat(12, 30px);
+    grid-template-columns: repeat(13, 30px);
 }
 
 .board .coord:hover {

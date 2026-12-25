@@ -12,14 +12,30 @@ function renderBoard(player) {
   gameboard.classList.add("board");
 
   // Create Board
-  for (let i = 0; i < 12; i++) {
-    for (let j = 0; j < 12; j++) {
+  for (let i = 0; i < 13; i++) {
+    for (let j = 0; j < 13; j++) {
       const btn = document.createElement("button");
       btn.className = "coord";
-      btn.dataset.row = i + 1;
-      btn.dataset.col = j + 1;
+      btn.dataset.row = i;
+      btn.dataset.col = j;
       gameboard.appendChild(btn);
     }
+  }
+
+  // Create Atlas Grid
+  const atlasX = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L"];
+  const atlasY = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+
+  for (let j = 1; j < 13; j++) {
+    const btn = gameboard.querySelector(`.coord[data-row="0"][data-col="${j}"]`);
+    btn.textContent = atlasX.shift();
+    btn.classList.remove("coord");
+  }
+
+  for (let i= 1; i< 13; i++) {
+    const btn = gameboard.querySelector(`.coord[data-row="${i}"][data-col="0"]`);
+    btn.textContent = atlasY.shift();
+    btn.classList.remove("coord");
   }
 
   // Update Board w/ Attack Indicators
@@ -61,7 +77,7 @@ function updateNummOfShips(player) {
     const cd = document.querySelector("#computerDetails");
     const p = document.createElement("p");
     p.textContent = player.board.numOfShips;
-    cd.replaceChildren(p);    
+    cd.replaceChildren(p);
   }
 }
 
