@@ -7,24 +7,22 @@ export function playGame(player, coords) {
       ? document.querySelector(".gameBoard")
       : document.querySelector(".computerBoard");
 
-  // Registers Attack and renders board to reflect attack.
   player.board.receiveAttack(coords);
   View.renderBoard(player);
 
-  // ============TODO===============
   if (Game.checkEnd(player)) {
-    selector.classList.add("disabled");
+    document.querySelector(".playerBoard").classList.add("disabled");
     const msgBoard = document.querySelector(".msgBoard");
     msgBoard.textContent = `${Game.getCurrPlayer().name} won!`;
     return;
   }
 
   setTimeout(() => {
-    // Switch and render other player's board
-    Game.switchPlayer();
+    Game.switchPlayerBoard();
 
+    // Updates the display for turns
     View.renderMsgBoard(
-      Game.getCurrPlayer().name,
+      Game.getCurrBoard(),
       document.getElementById("msgBoard"),
     );
 
@@ -38,16 +36,16 @@ export function playGame(player, coords) {
 // ====== Helper for Computer Move =====
 
 function computerPlayGame() {
-  const comp = Game.getCurrPlayer();
+  const comp = Game.getCurrBoard();
   const compMove = comp.computerMove();
   comp.board.receiveAttack(compMove);
 
   View.renderBoard(comp, document.querySelector(".playerBoard"));
-  Game.switchPlayer();
+  Game.switchPlayerBoard();
 
   setTimeout(() => {
     View.renderMsgBoard(
-      Game.getCurrPlayer().name,
+      Game.getCurrBoard(),
       document.getElementById("msgBoard"),
     );
   }, 2000);
@@ -58,7 +56,7 @@ function computerPlayGame() {
 export function initializeEventListeners() {
   const content = document.getElementById("content");
   View.renderMsgBoard(
-    Game.getCurrPlayer().name,
+    Game.getCurrBoard().name,
     document.getElementById("msgBoard"),
   );
 
@@ -69,7 +67,7 @@ export function initializeEventListeners() {
       const row = Number(e.target.dataset.row);
       const col = Number(e.target.dataset.col);
       const coords = [row, col];
-      playGame(Game.getCurrPlayer(), coords);
+      playGame(Game.getCurrBoard(), coords);
     }
     // if (element.id === "start") {
     //   console.log("start");

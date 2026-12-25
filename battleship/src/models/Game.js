@@ -1,11 +1,14 @@
 import { Player } from "./Player.js";
 import { Ship } from "./Ship.js";
 
-let currPlayer;
 let player;
 let comp;
+
 let ship;
 let ship1;
+
+let currPlayer;
+let currBoard;
 
 function createGame() {
   player = new Player("Player");
@@ -17,8 +20,8 @@ function createGame() {
   comp.board.placeShip([1, 1], ship1);
   comp.board.placeShip([1, 2], ship1);
 
-  // Sets first turn to player by rendering computers board to receiveattack
-  currPlayer = comp;
+  currPlayer = player;
+  currBoard = comp;
 
   // TESTING
   player.board.receiveAttack([3, 3]);
@@ -26,16 +29,17 @@ function createGame() {
   comp.board.receiveAttack([1, 1]);
 }
 
-function switchPlayer() {
-  if (currPlayer === player) {
-    currPlayer = comp;
-  } else {
-    currPlayer = player;
-  }
+function switchPlayerBoard() {
+  currBoard = currBoard === player ? comp : player;
+  currPlayer = currPlayer === player ? comp : player;
 }
 
 function getCurrPlayer() {
   return currPlayer;
+}
+
+function getCurrBoard() {
+  return currBoard;
 }
 
 function returnPlayers() {
@@ -43,10 +47,17 @@ function returnPlayers() {
 }
 
 function checkEnd(player) {
-  if (player.board.numOfShips === 0 ) {
+  if (player.board.numOfShips === 0) {
     return true;
   }
   return false;
 }
 
-export { createGame, switchPlayer, getCurrPlayer, returnPlayers, checkEnd};
+export {
+  createGame,
+  switchPlayerBoard,
+  getCurrPlayer,
+  getCurrBoard,
+  returnPlayers,
+  checkEnd,
+};

@@ -39,6 +39,7 @@ function renderBoard(player) {
 }
 
 function renderMsgBoard(turn, container) {
+  turn = turn.name;
   let inverseTurn = turn === "Player" ? "Computer" : "Player";
   turn = String(turn);
 
