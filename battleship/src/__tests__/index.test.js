@@ -55,7 +55,7 @@ describe("Unit Test for Gameboard", () => {
     newBoard.placeShip([1, 2], ship);
     newBoard.placeShip([1, 2], ship1);
 
-    expect(newBoard.placeShip([1, 2], ship1)).toBe("Cannot Place Ship Here");
+    expect(newBoard.placeShip([1, 2], ship1)).toBe(false);
   });
 
   test("registers successful attack", () => {
