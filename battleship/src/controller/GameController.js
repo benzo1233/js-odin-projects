@@ -2,6 +2,7 @@ import * as View from "../views/GameView.js";
 import * as Game from "../models/Game.js";
 
 export function playGame(player, coords) {
+  document.querySelector(".computerBoard").classList.add("disabled");
   player.board.receiveAttack(coords);
   View.renderBoard(player);
   View.updateNummOfShips(player);
@@ -44,6 +45,7 @@ function computerPlayGame() {
       Game.getCurrBoard(),
       document.getElementById("msgBoard"),
     );
+    document.querySelector(".computerBoard").classList.remove("disabled");
   }, 2000);
 }
 

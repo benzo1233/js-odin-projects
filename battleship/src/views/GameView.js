@@ -27,13 +27,17 @@ function renderBoard(player) {
   const atlasY = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
 
   for (let j = 1; j < 13; j++) {
-    const btn = gameboard.querySelector(`.coord[data-row="0"][data-col="${j}"]`);
+    const btn = gameboard.querySelector(
+      `.coord[data-row="0"][data-col="${j}"]`,
+    );
     btn.textContent = atlasX.shift();
     btn.classList.remove("coord");
   }
 
-  for (let i= 1; i< 13; i++) {
-    const btn = gameboard.querySelector(`.coord[data-row="${i}"][data-col="0"]`);
+  for (let i = 1; i < 13; i++) {
+    const btn = gameboard.querySelector(
+      `.coord[data-row="${i}"][data-col="0"]`,
+    );
     btn.textContent = atlasY.shift();
     btn.classList.remove("coord");
   }
@@ -71,12 +75,12 @@ function updateNummOfShips(player) {
   if (player.name === "Player") {
     const pd = document.querySelector("#playerDetails");
     const p = document.createElement("p");
-    p.textContent = player.board.numOfShips;
+    p.textContent = `Number of ships remaining: ${player.board.numOfShips}`;
     pd.replaceChildren(p);
   } else {
     const cd = document.querySelector("#computerDetails");
     const p = document.createElement("p");
-    p.textContent = player.board.numOfShips;
+    p.textContent = `Number of ships remaining: ${player.board.numOfShips}`;
     cd.replaceChildren(p);
   }
 }
