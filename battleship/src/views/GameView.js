@@ -8,6 +8,11 @@ function renderBoard(player) {
       : document.querySelector(".computerBoard");
 
   const board = player.board.board;
+  const gameBoard = createBoard(board);
+  container.replaceChildren(gameBoard);
+}
+
+function createBoard(board) {
   const gameboard = document.createElement("div");
   gameboard.classList.add("board");
 
@@ -54,35 +59,35 @@ function renderBoard(player) {
       btn.classList.add("missed");
     }
   }
-
-  container.replaceChildren(gameboard);
+  return gameboard;
 }
 
-function renderMsgBoard(turn, container) {
-  turn = turn.name;
-  let inverseTurn = turn === "Player" ? "Computer" : "Player";
-  turn = String(turn);
 
-  const currPlayer = document.createElement("p");
-  currPlayer.classList.add("msgBoard");
-
-  currPlayer.textContent = `${inverseTurn} Turn`;
-
-  container.replaceChildren(currPlayer);
+function renderText(currPlayer, container, text = "") {
+  const p = createText(`${currPlayer.name} ${text}`);
+  container.replaceChildren(p);
 }
 
-function updateNummOfShips(player) {
+
+function createText(text) {
+  const p = document.createElement("p");
+  p.textContent = text;
+  return p;
+}
+
+
+function updateNumOfShips(player) {
   if (player.name === "Player") {
     const pd = document.querySelector("#playerDetails");
-    const p = document.createElement("p");
-    p.textContent = `Number of ships remaining: ${player.board.numOfShips}`;
+    const p = createText(`Number of ships remaining: ${player.board.numOfShips}`);
     pd.replaceChildren(p);
   } else {
     const cd = document.querySelector("#computerDetails");
-    const p = document.createElement("p");
-    p.textContent = `Number of ships remaining: ${player.board.numOfShips}`;
+    const p = createText(`Number of ships remaining: ${player.board.numOfShips}`);
     cd.replaceChildren(p);
   }
 }
 
-export { renderBoard, renderMsgBoard, updateNummOfShips };
+
+
+export { renderBoard, renderText, updateNumOfShips };
