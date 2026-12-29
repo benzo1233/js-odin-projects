@@ -28,14 +28,11 @@ function createGame() {
   currPlayer = player;
   currBoard = comp;
 
-  // TESTING
-  // player.board.receiveAttack([3, 3]);
-  // player.board.receiveAttack([4, 4]);
-  for (let x = 1; x <= 12; x++) {
-    for (let y = 1; y <= 12; y++) {
-      player.board.placeShip([x, y], ship1);
-    }
-  }
+  // for (let x = 1; x <= 12; x++) {
+  //   for (let y = 1; y <= 12; y++) {
+  //     player.board.placeShip([x, y], ship1);
+  //   }
+  // }
 }
 
 function switchPlayerBoard() {

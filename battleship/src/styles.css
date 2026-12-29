@@ -27,6 +27,15 @@
     width: 30px;
 }
 
+.setupCoord {
+    height: 30px;
+    width: 30px;
+}
+
+.setupCoord:hover {
+    background-color: grey;
+}
+
 .disabled {
     cursor: not-allowed;
     pointer-events: none;
@@ -38,6 +47,10 @@
 
 .missed {
     background-color: yellow;
+}
+
+.placed {
+    background-color: green;
 }
 
 .msgBoard {

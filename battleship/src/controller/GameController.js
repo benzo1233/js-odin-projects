@@ -1,5 +1,6 @@
 import * as View from "../views/GameView.js";
 import * as Game from "../models/Game.js";
+import { Ship } from "../models/Ship.js";
 
 export function playGame(player, coords) {
   document.querySelector(".computerBoard").classList.add("disabled");
@@ -8,7 +9,6 @@ export function playGame(player, coords) {
   View.updateNumOfShips(player);
 
   if (Game.checkEnd(player)) {
-    // document.querySelector(".playerBoard").classList.add("disabled");
     View.renderText(
       Game.getCurrPlayer(),
       document.getElementById("msgBoard"),
@@ -33,6 +33,12 @@ export function playGame(player, coords) {
       computerPlayGame();
     }, 1000);
   }, 2000);
+}
+
+export function setUpMove(player, coords) {
+  console.log(coords);
+  player.board.placeShip(coords, new Ship(1));
+  View.renderBoard(player);
 }
 
 // ====== Helper for Computer Move =====
@@ -76,9 +82,19 @@ export function initializeEventListeners() {
       playGame(Game.getCurrBoard(), coords);
     }
 
+    const { player, comp } = Game.returnPlayers();
     if (element.id === "start") {
-      const div = document.querySelector(".hidden");
-      div.classList.remove("hidden");
+      View.renderSetupBoard(player, document.getElementById("setup"));
+
+      // const div = document.querySelector(".hidden");
+      // div.classList.remove("hidden");
+    }
+    if (element.classList.contains("setupCoord")) {
+      const row = Number(e.target.dataset.row);
+      const col = Number(e.target.dataset.col);
+      const coords = [row, col];
+      setUpMove(player, coords);
+      View.renderSetupBoard(player, document.getElementById("setup"));
     }
   });
 }
